@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Avviso di sicurezza</title>
+
+<style>
+body{
+    margin:0;
+    background:#0f172a;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color:white;
+}
+
+.wrap{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+}
+
+.card{
+    width:100%;
+    max-width:420px;
+    background:#020617;
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 0 40px rgba(0,0,0,.6);
+}
+
+h1{
+    margin-top:0;
+    font-size:22px;
+    color:#f87171;
+}
+
+p{
+    line-height:1.4;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    margin-top:16px;
+    background:#ef4444;
+    color:white;
+}
+.reveal{
+    display:none;
+}
+
+.ok{
+    background:#22c55e;
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+    <!-- SCHERMATA 1 -->
+    <div class="card" id="step1">
+
+        <h1>⚠️ Sei stato truffato</h1>
+
+        <p>
+            Un link aperto pochi secondi fa ha permesso
+            a un sito esterno di raccogliere informazioni dal tuo dispositivo.
+        </p>
+
+        <p>
+            Tipo di truffa rilevata:<br>
+            <strong>“Verifica premio istantaneo WhatsApp”</strong>
+        </p>
+
+        <p>
+            Per visualizzare il report completo tocca il pulsante qui sotto.
+        </p>
+
+        <button onclick="next()">
+            Visualizza report
+        </button>
+
+    </div>
+
+
+    <!-- SCHERMATA 2 - REVEAL -->
+    <div class="card reveal" id="step2">
+
+        <h1 style="color:#22c55e">😄 È una simulazione</h1>
+
+        <p>
+            Nessun dato è stato raccolto.
+            Questa pagina è uno scherzo / simulazione educativa.
+        </p>
+
+        <p>
+            Lo scopo è mostrarti quanto è facile
+            farti credere di essere stato truffato usando solo un messaggio
+            e una grafica “seria”.
+        </p>
+
+        <hr style="opacity:.2">
+
+        <p><strong>Ricorda:</strong></p>
+        <ul>
+            <li>un sito non può sapere cosa hai aperto prima</li>
+            <li>un sito non può vedere i tuoi dati WhatsApp</li>
+            <li>le vere aziende non comunicano così</li>
+        </ul>
+
+        <button class="ok" onclick="restart()">
+            Ok, ho capito
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+function next(){
+    document.getElementById("step1").style.display="none";
+    document.getElementById("step2").style.display="block";
+}
+
+function restart(){
+    document.getElementById("step2").style.display="none";
+    document.getElementById("step1").style.display="block";
+}
+</script>
+
+</body>
+</html>
